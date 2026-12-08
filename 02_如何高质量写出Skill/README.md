@@ -2,45 +2,6 @@
 
 本期内容聚焦 **如何把 Skill 写清楚、写好用**：从动笔前该收集哪些信息，到 `description` 与 `SKILL.md` 的结构、篇幅与渐进式披露，再到常见写作模式、脚本配合、反面模式与定稿自检。Skill 本质上是 Markdown 说明，用于教智能体按你的规范完成专项任务（例如按团队规范审查 PR、按固定格式写提交说明、查询库表约定等）。
 
-### 本系列仓库位置
-
-以下仓库存储我在YouTube频道和B站频道关于零基础上手 Skill 实战相关分享所有源文件，均开源免费。
-
-- GitHub 地址: [https://github.com/NanGePlus/SkillTutorial](https://github.com/NanGePlus/SkillTutorial)
-- Gitee 地址: [https://gitee.com/NanGePlus/SkillTutorial](https://gitee.com/NanGePlus/SkillTutorial)
-
-### 我的个人信息
-
-- YouTube 频道(@南哥AGI研习社)：[https://www.youtube.com/channel/UChKJGiX5ddrIpJG-rBNVZ5g](https://www.youtube.com/channel/UChKJGiX5ddrIpJG-rBNVZ5g)
-- B站频道(@南哥AGI研习社)：[https://space.bilibili.com/509246474](https://space.bilibili.com/509246474)
-- GitHub 地址：[https://github.com/NanGePlus](https://github.com/NanGePlus)
-- Gitee 地址：[https://gitee.com/NanGePlus](https://gitee.com/NanGePlus)
-- 大模型代理平台: [https://nangeai.top/](https://nangeai.top/)
-
-### 其他开源分享推荐
-
-- **零基础上手 LangChain V1.x 实战： 学最主流 Agent 开发框架**：  
-B站视频链接：[https://www.bilibili.com/video/BV17c6mBbEHv/](https://www.bilibili.com/video/BV17c6mBbEHv/)  
-YouTube 视频链接：[https://www.youtube.com/playlist?list=PL8zBXedQ0ufld2C7nB28fGw9U6nTbagp1](https://www.youtube.com/playlist?list=PL8zBXedQ0ufld2C7nB28fGw9U6nTbagp1)  
-GitHub 地址：[https://github.com/NanGePlus/LangChain_V1_Test](https://github.com/NanGePlus/LangChain_V1_Test)  
-Gitee 地址：[https://gitee.com/NanGePlus/LangChain_V1_Test](https://gitee.com/NanGePlus/LangChain_V1_Test)       
-- **零基础上手 n8n v2.x 实战：打造 n8n 驱动的自动化生产线**：  
-B站视频链接：[https://www.bilibili.com/video/BV1Aq1NBYELp/](https://www.bilibili.com/video/BV1Aq1NBYELp/)  
-YouTube 视频链接：[https://www.youtube.com/playlist?list=PL8zBXedQ0uflhkZBwlQNAp7H57CJFgfgV](https://www.youtube.com/playlist?list=PL8zBXedQ0uflhkZBwlQNAp7H57CJFgfgV)  
-GitHub 地址：[https://github.com/NanGePlus/N8NWorkflowsTest](https://github.com/NanGePlus/N8NWorkflowsTest)  
-Gitee 地址：[https://gitee.com/NanGePlus/N8NWorkflowsTest](https://gitee.com/NanGePlus/N8NWorkflowsTest)        
-- **零基础上手 OpenClaw：从零打造智能体驱动的商业自动化闭环**         
-B站视频链接：[https://www.bilibili.com/video/BV1svQGBBERQ/](https://www.bilibili.com/video/BV1svQGBBERQ/)  
-YouTube视频链接：[https://www.youtube.com/playlist?list=PL8zBXedQ0ufmtUvaHsSxNqZMwgb3hxsJB](https://www.youtube.com/playlist?list=PL8zBXedQ0ufmtUvaHsSxNqZMwgb3hxsJB)  
-GitHub地址：[https://github.com/NanGePlus/OpenClawTutorial](https://github.com/NanGePlus/OpenClawTutorial)  
-Gitee地址：[https://gitee.com/NanGePlus/OpenClawTutorial](https://gitee.com/NanGePlus/OpenClawTutorial)                  
-- **2026 AI 编程 Cursor：专为提升开发生产力而设计的一款 AI 提效工具**：  
-B站视频链接：[https://www.bilibili.com/video/BV1HEABzvEdo/](https://www.bilibili.com/video/BV1HEABzvEdo/)  
-YouTube 视频链接：[https://www.youtube.com/playlist?list=PL8zBXedQ0ufkcPJWHVKFTFzS8yNCkfM5b](https://www.youtube.com/playlist?list=PL8zBXedQ0ufkcPJWHVKFTFzS8yNCkfM5b)       
-- **更多开源项目**  
-GitHub 地址：[https://github.com/NanGePlus](https://github.com/NanGePlus)  
-Gitee 地址：[https://gitee.com/NanGePlus](https://gitee.com/NanGePlus)
-
 ---
 
 ## 本节目标
@@ -539,17 +500,3 @@ version: 1.0.0
 - 已说明依赖包
 - 错误处理明确、有用
 - 无 Windows 风格路径
-
----
-
-## 适合谁
-
-- 已了解 Skill 的基本概念，准备**自己写**或**与团队共建** Skill 的开发者。  
-- 需要把「审查规范、发布流程、领域术语」等沉淀成**可发现、可复用**说明，而不是每次在对话里重讲一遍。  
-- 愿意在 `description` 与目录结构上多花一点时间，换后续对话更稳定、更省 token 的人。
-
----
-
-## 小结
-
-高质量 Skill 的要点可以压缩为三句话：用 `description` 解决「何时找得到」，用 `SKILL.md` 解决「一步步怎么做」，用 参考文件与脚本 解决「细节与可重复执行」；中间再用「简洁、分层引用、反面模式自检」把质量兜住。按「澄清 → 设计 → 实现 → 验证」走一遍，并对照总结清单过稿，一版 Skill 就可以长期服役。

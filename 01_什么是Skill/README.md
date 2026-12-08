@@ -2,45 +2,6 @@
 
 本期视频对 **Skill** 的定位、能力和上手路径做概览，便于大家在编写或接入 Skill 前建立整体认识。
 
-### 本系列仓库位置
-
-以下仓库存储我在YouTube频道和B站频道关于零基础上手 Skill 实战相关分享所有源文件，均开源免费。  
-
-- GitHub 地址: [https://github.com/NanGePlus/SkillTutorial](https://github.com/NanGePlus/SkillTutorial)
-- Gitee 地址: [https://gitee.com/NanGePlus/SkillTutorial](https://gitee.com/NanGePlus/SkillTutorial)
-
-### 我的个人信息
-
-- YouTube 频道(@南哥AGI研习社)：[https://www.youtube.com/channel/UChKJGiX5ddrIpJG-rBNVZ5g](https://www.youtube.com/channel/UChKJGiX5ddrIpJG-rBNVZ5g)
-- B站频道(@南哥AGI研习社)：[https://space.bilibili.com/509246474](https://space.bilibili.com/509246474)
-- GitHub 地址：[https://github.com/NanGePlus](https://github.com/NanGePlus)
-- Gitee 地址：[https://gitee.com/NanGePlus](https://gitee.com/NanGePlus)
-- 大模型代理平台: [https://nangeai.top/](https://nangeai.top/)
-
-### 其他开源分享推荐
-
-- **零基础上手 LangChain V1.x 实战： 学最主流 Agent 开发框架**：  
-B站视频链接：[https://www.bilibili.com/video/BV17c6mBbEHv/](https://www.bilibili.com/video/BV17c6mBbEHv/)  
-YouTube 视频链接：[https://www.youtube.com/playlist?list=PL8zBXedQ0ufld2C7nB28fGw9U6nTbagp1](https://www.youtube.com/playlist?list=PL8zBXedQ0ufld2C7nB28fGw9U6nTbagp1)  
-GitHub 地址：[https://github.com/NanGePlus/LangChain_V1_Test](https://github.com/NanGePlus/LangChain_V1_Test)  
-Gitee 地址：[https://gitee.com/NanGePlus/LangChain_V1_Test](https://gitee.com/NanGePlus/LangChain_V1_Test)       
-- **零基础上手 n8n v2.x 实战：打造 n8n 驱动的自动化生产线**：  
-B站视频链接：[https://www.bilibili.com/video/BV1Aq1NBYELp/](https://www.bilibili.com/video/BV1Aq1NBYELp/)  
-YouTube 视频链接：[https://www.youtube.com/playlist?list=PL8zBXedQ0uflhkZBwlQNAp7H57CJFgfgV](https://www.youtube.com/playlist?list=PL8zBXedQ0uflhkZBwlQNAp7H57CJFgfgV)  
-GitHub 地址：[https://github.com/NanGePlus/N8NWorkflowsTest](https://github.com/NanGePlus/N8NWorkflowsTest)  
-Gitee 地址：[https://gitee.com/NanGePlus/N8NWorkflowsTest](https://gitee.com/NanGePlus/N8NWorkflowsTest)        
-- **零基础上手OpenClaw系列：从零打造智能体驱动的商业自动化闭环**  
-B站视频链接：[https://www.bilibili.com/video/BV1svQGBBERQ/](https://www.bilibili.com/video/BV1svQGBBERQ/)  
-YouTube视频链接：[https://www.youtube.com/playlist?list=PL8zBXedQ0ufmtUvaHsSxNqZMwgb3hxsJB](https://www.youtube.com/playlist?list=PL8zBXedQ0ufmtUvaHsSxNqZMwgb3hxsJB)  
-GitHub地址：[https://github.com/NanGePlus/OpenClawTutorial](https://github.com/NanGePlus/OpenClawTutorial)  
-Gitee地址：[https://gitee.com/NanGePlus/OpenClawTutorial](https://gitee.com/NanGePlus/OpenClawTutorial)                  
-- **2026 AI 编程 Cursor：专为提升开发生产力而设计的一款 AI 提效工具**：  
-B站视频链接：[https://www.bilibili.com/video/BV1HEABzvEdo/](https://www.bilibili.com/video/BV1HEABzvEdo/)  
-YouTube 视频链接：[https://www.youtube.com/playlist?list=PL8zBXedQ0ufkcPJWHVKFTFzS8yNCkfM5b](https://www.youtube.com/playlist?list=PL8zBXedQ0ufkcPJWHVKFTFzS8yNCkfM5b)       
-- **更多开源项目**  
-GitHub 地址：[https://github.com/NanGePlus](https://github.com/NanGePlus)  
-Gitee 地址：[https://gitee.com/NanGePlus](https://gitee.com/NanGePlus)
-
 ---
 
 ## 本节目标
@@ -115,17 +76,3 @@ skill-name/
 
 - **Skill包**：交付的是一个“即插即用”的智能体技能。核心的逻辑是：你把“大脑”（提示词和逻辑）写好，交给平台的“身体”（运行环境）去执行。
 - **API 服务**：交付的是一个“随时可调用的能力”。核心逻辑是：你自己搭建了一个“中央厨房”（服务器），所以复杂的烹饪过程都在你的厨房里完成，然后通过一个“外卖窗口”（API）把菜递出去。
-
----
-
-## 适合谁
-
-- 希望 **把重复教智能体的话术** 固化成可维护、可分享资产的个人开发者或小团队。  
-- 需要 **在项目仓库里** 与同伴共享同一套「审查清单 / 发布流程 / 领域术语表」，并让智能体在相关任务时自动或显式遵循。  
-- 愿意花一点时间打磨 `description` 与目录结构，以换取后续对话中更稳定、更省 token 的行为。
-
----
-
-## 小结
-
-**Skill** 是一种可版本化与可共享的专项能力包，供智能体按需加载：用 `description` 解决「何时用」**，用 `**SKILL.md` 解决「怎么做」**，用 **附属文件与脚本** 解决「细节与可重复执行」。适合希望减少重复说教、统一团队与智能体行为边界的用户。

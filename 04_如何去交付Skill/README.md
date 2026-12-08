@@ -2,45 +2,6 @@
 
 当你把 Skill 从「自用」推向「给别人用」（团队协作、平台上架、对客户交付），问题就从“写得好不好”升级为“**怎么交付、怎么运行、怎么持续维护**”。本节聚焦最主流的两种交付路线：**交付 Skill 包（文件包）** 与 **交付 API 服务**，并给出清晰的决策指南与交付前检查清单，帮助你选对路径、少走弯路。
 
-### 本系列仓库位置
-
-以下仓库存储我在YouTube频道和B站频道关于零基础上手 Skill 实战相关分享所有源文件，均开源免费。
-
-- GitHub 地址: [https://github.com/NanGePlus/SkillTutorial](https://github.com/NanGePlus/SkillTutorial)
-- Gitee 地址: [https://gitee.com/NanGePlus/SkillTutorial](https://gitee.com/NanGePlus/SkillTutorial)
-
-### 我的个人信息
-
-- YouTube 频道(@南哥AGI研习社)：[https://www.youtube.com/channel/UChKJGiX5ddrIpJG-rBNVZ5g](https://www.youtube.com/channel/UChKJGiX5ddrIpJG-rBNVZ5g)
-- B站频道(@南哥AGI研习社)：[https://space.bilibili.com/509246474](https://space.bilibili.com/509246474)
-- GitHub 地址：[https://github.com/NanGePlus](https://github.com/NanGePlus)
-- Gitee 地址：[https://gitee.com/NanGePlus](https://gitee.com/NanGePlus)
-- 大模型代理平台: [https://nangeai.top/](https://nangeai.top/)
-
-### 其他开源分享推荐
-
-- **零基础上手 LangChain V1.x 实战： 学最主流 Agent 开发框架**：  
-B站视频链接：[https://www.bilibili.com/video/BV17c6mBbEHv/](https://www.bilibili.com/video/BV17c6mBbEHv/)  
-YouTube 视频链接：[https://www.youtube.com/playlist?list=PL8zBXedQ0ufld2C7nB28fGw9U6nTbagp1](https://www.youtube.com/playlist?list=PL8zBXedQ0ufld2C7nB28fGw9U6nTbagp1)  
-GitHub 地址：[https://github.com/NanGePlus/LangChain_V1_Test](https://github.com/NanGePlus/LangChain_V1_Test)  
-Gitee 地址：[https://gitee.com/NanGePlus/LangChain_V1_Test](https://gitee.com/NanGePlus/LangChain_V1_Test)       
-- **零基础上手 n8n v2.x 实战：打造 n8n 驱动的自动化生产线**：  
-B站视频链接：[https://www.bilibili.com/video/BV1Aq1NBYELp/](https://www.bilibili.com/video/BV1Aq1NBYELp/)  
-YouTube 视频链接：[https://www.youtube.com/playlist?list=PL8zBXedQ0uflhkZBwlQNAp7H57CJFgfgV](https://www.youtube.com/playlist?list=PL8zBXedQ0uflhkZBwlQNAp7H57CJFgfgV)  
-GitHub 地址：[https://github.com/NanGePlus/N8NWorkflowsTest](https://github.com/NanGePlus/N8NWorkflowsTest)  
-Gitee 地址：[https://gitee.com/NanGePlus/N8NWorkflowsTest](https://gitee.com/NanGePlus/N8NWorkflowsTest)        
-- **零基础上手OpenClaw：从零打造智能体驱动的商业自动化闭环**  
-B站视频链接：[https://www.bilibili.com/video/BV1svQGBBERQ/](https://www.bilibili.com/video/BV1svQGBBERQ/)  
-YouTube视频链接：[https://www.youtube.com/playlist?list=PL8zBXedQ0ufmtUvaHsSxNqZMwgb3hxsJB](https://www.youtube.com/playlist?list=PL8zBXedQ0ufmtUvaHsSxNqZMwgb3hxsJB)  
-GitHub地址：[https://github.com/NanGePlus/OpenClawTutorial](https://github.com/NanGePlus/OpenClawTutorial)  
-Gitee地址：[https://gitee.com/NanGePlus/OpenClawTutorial](https://gitee.com/NanGePlus/OpenClawTutorial)                  
-- **2026 AI 编程 Cursor：专为提升开发生产力而设计的一款 AI 提效工具**：  
-B站视频链接：[https://www.bilibili.com/video/BV1HEABzvEdo/](https://www.bilibili.com/video/BV1HEABzvEdo/)  
-YouTube 视频链接：[https://www.youtube.com/playlist?list=PL8zBXedQ0ufkcPJWHVKFTFzS8yNCkfM5b](https://www.youtube.com/playlist?list=PL8zBXedQ0ufkcPJWHVKFTFzS8yNCkfM5b)       
-- **更多开源项目**  
-GitHub 地址：[https://github.com/NanGePlus](https://github.com/NanGePlus)  
-Gitee 地址：[https://gitee.com/NanGePlus](https://gitee.com/NanGePlus)
-
 ---
 
 ## 本节目标
@@ -116,10 +77,3 @@ Gitee 地址：[https://gitee.com/NanGePlus](https://gitee.com/NanGePlus)
 - **升级与兼容策略**
   - Skill 包：版本号、变更说明、是否支持回滚。
   - API 服务：接口版本（如 `/v1`）、兼容窗口、破坏性变更如何通知。
-
----
-
-## 小结
-
-交付的关键不是“把文件发出去”，而是把 **运行环境、权限边界、配置密钥、稳定性与升级策略** 讲清楚。  
-快速落地优先选 **Skill 包**（平台托管运行）；深度定制与数据掌控优先选 **API 服务**（自建运行环境）。两条路没有对错，只有是否匹配你的目标与约束。
