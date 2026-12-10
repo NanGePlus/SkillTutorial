@@ -2,19 +2,6 @@
 
 本期内容聚焦 **如何把 Skill 写清楚、写好用**：从动笔前该收集哪些信息，到 `description` 与 `SKILL.md` 的结构、篇幅与渐进式披露，再到常见写作模式、脚本配合、反面模式与定稿自检。Skill 本质上是 Markdown 说明，用于教智能体按你的规范完成专项任务（例如按团队规范审查 PR、按固定格式写提交说明、查询库表约定等）。
 
----
-
-## 本节目标
-
-- **动笔前：对齐需求**：会用六类问题框定目的与范围、存放位置、触发场景、领域知识、输出格式与既有模式，避免一上来就堆正文。
-- **结构与元数据**：能搭好 Skill 目录（`SKILL.md` 必填，可选 `references/`、`scripts/`），会为`SKILL.md` 写好 YAML frontmatter，并掌握 `name`、`description` 的格式与长度要求。
-- **可发现性：`description`**：会按第三人称、具体触发词、WHAT + WHEN 撰写描述，并能对照文中的 YAML 示例举一反三。
-- **正文与篇幅**：能落实「简洁优先、主文件约 500 行内、渐进式披露、引用不宜过深、按任务脆弱度设定自由度」等原则，把 token 用在刀刃上。
-- **写法与脚本**：能按场景选用模板、示例、工作流、条件分支、反馈闭环等模式；知道何时引入脚本、如何在正文里写清路径、调用方式、依赖，以及「执行」与「仅阅读参考」的区别。
-- **避坑与定稿**：能识别路径、选项堆砌、强时效表述、术语漂移、命名含糊等反面模式；能按澄清 → 设计 → 实现 → 验证四阶段推进，并对照总结清单自检；最后能读懂「完整示例」的结构，并判断自己是否属于「适合谁」所描述的那类作者。
-
----
-
 ## 开始之前：收集需求
 
 创建 Skill 前，建议先对齐以下信息：
@@ -68,13 +55,11 @@ version: 1.0.0
 
 ### 必填元数据字段
 
-
 | 字段            | 要求                             | 作用                     |
 | ------------- | ------------------------------ | ---------------------- |
 | `name`        | 最多 64 个字符，仅小写字母、数字、连字符         | Skill 的唯一标识            |
 | `description` | 最多 1024 个字符（若环境有更严限制以环境为准），非空  | 帮助 Agent 判断何时应用该 Skill |
 | `version`     | 遵循 `主.次.补丁` 语义化版本号（如 1.0.0），必填 | 标明该 Skill 的当前版本        |
-
 
 ---
 
@@ -85,15 +70,15 @@ version: 1.0.0
 ### description 最佳实践
 
 1. **使用第三人称**（description 常注入系统或路由提示）：
-  - ✅ 好：「处理 Excel 文件并生成报表」
-  - ❌ 避免：「我可以帮你处理 Excel」
-  - ❌ 避免：「你可以用这个来处理 Excel」
+   - ✅ 好：「处理 Excel 文件并生成报表」
+   - ❌ 避免：「我可以帮你处理 Excel」
+   - ❌ 避免：「你可以用这个来处理 Excel」
 2. **具体，并包含触发词**：
-  - ✅ 好：「从 PDF 提取文本与表格、填写表单、合并文档。在处理 PDF 或用户提到 PDF、表单、文档提取时使用。」
-  - ❌ 含糊：「帮助处理文档」
+   - ✅ 好：「从 PDF 提取文本与表格、填写表单、合并文档。在处理 PDF 或用户提到 PDF、表单、文档提取时使用。」
+   - ❌ 含糊：「帮助处理文档」
 3. **同时说明 WHAT 与 WHEN**：
-  - WHAT：Skill 做什么（具体能力）
-  - WHEN：Agent 应在何时使用（触发场景）
+   - WHAT：Skill 做什么（具体能力）
+   - WHEN：Agent 应在何时使用（触发场景）
 
 ### description 示例
 
@@ -127,9 +112,10 @@ description: 按团队规范审查代码质量、安全与最佳实践。在审�
 - 「能否默认 Agent 已经知道？」
 - 「这段话是否值得占用这些 token？」
 
-**好（简洁）**：
 
-```markdown
+````markdown
+好（简洁）：
+
 ## 提取 PDF 文本
 
 文本提取使用 pdfplumber：
@@ -140,16 +126,17 @@ import pdfplumber
 with pdfplumber.open("file.pdf") as pdf:
     text = pdf.pages[0].extract_text()
 ```
+````
 
-**差（冗长）**：
+````markdown
+差（冗长）：
 
-```markdown
 ## 提取 PDF 文本
 
 PDF（便携式文档格式）是一种常见格式，可包含文本、图像等内容。
 要从 PDF 提取文本需要使用库。市面上有很多 PDF 库，我们推荐 pdfplumber，
 因为它简单易用且能覆盖大多数场景……
-```
+````
 
 ### 2. 保持 SKILL.md 在 500 行以内
 
@@ -160,14 +147,18 @@ PDF（便携式文档格式）是一种常见格式，可包含文本、图像�
 把必备信息放在 `SKILL.md`；详细参考资料放在单独文件中，仅在需要时由 Agent 读取。
 
 ```markdown
+
 # PDF 处理
 
 ## 快速开始
+
 [核心步骤写在这里]
 
 ## 更多资料
+
 - 完整 API 说明见 [reference.md](reference.md)
 - 使用示例见 [examples.md](examples.md)
+
 ```
 
 **引用保持一层**：从 `SKILL.md` 直接链到参考文件。嵌套过深可能导致只读到部分内容。
@@ -194,6 +185,7 @@ PDF（便携式文档格式）是一种常见格式，可包含文本、图像�
 **举例：**
 
 ```markdown
+
 ## 报告结构
 
 使用以下模板：
@@ -201,15 +193,19 @@ PDF（便携式文档格式）是一种常见格式，可包含文本、图像�
 # [分析标题]
 
 ## 执行摘要
+
 [一段话概括主要结论]
 
 ## 主要发现
+
 - 发现 1（附数据或依据）
 - 发现 2（附数据或依据）
 
 ## 建议
+
 1. 可执行的具体建议
 2. 可执行的具体建议
+
 ```
 
 ### 2. 示例模式
@@ -218,6 +214,7 @@ PDF（便携式文档格式）是一种常见格式，可包含文本、图像�
 **举例：**
 
 ```markdown
+
 ## 提交信息格式
 
 **示例 1：**
@@ -231,6 +228,7 @@ Add login endpoint and token validation middleware
 输出：
 fix(reports): correct date formatting in timezone conversion
 Use UTC timestamps consistently across report generation
+
 ```
 
 ### 3. 工作流模式
@@ -239,6 +237,7 @@ Use UTC timestamps consistently across report generation
 **举例：**
 
 ```markdown
+
 ## 表单填写工作流
 
 任务进度：
@@ -252,6 +251,7 @@ Use UTC timestamps consistently across report generation
 **步骤 1：分析表单**
 运行：`python scripts/analyze_form.py input.pdf`
 ...
+
 ```
 
 ### 4. 条件分支工作流
@@ -259,7 +259,7 @@ Use UTC timestamps consistently across report generation
 在决策点写清「若 A 则走分支 1，若 B 则走分支 2」，避免智能体在中间状态猜下一步。  
 **举例：**
 
-```markdown
+````markdown
 ## 文档修改工作流
 
 1. 判断修改类型：
@@ -271,7 +271,7 @@ Use UTC timestamps consistently across report generation
    - 使用 docx-js
    - 从零构建文档
    ...
-```
+````
 
 ### 5. 反馈闭环模式
 
@@ -279,6 +279,7 @@ Use UTC timestamps consistently across report generation
 **举例：**
 
 ```markdown
+
 ## 文档编辑流程
 
 1. 完成编辑
@@ -288,6 +289,7 @@ Use UTC timestamps consistently across report generation
    - 修复问题
    - 再次运行校验
 4. **仅在校验通过后**继续后续步骤
+
 ```
 
 ---
@@ -301,10 +303,11 @@ Use UTC timestamps consistently across report generation
 - 节省时间（无需生成代码）
 - 多次使用保持一致
 
-```markdown
+````markdown
 ## 实用脚本
 
 **analyze_form.py**：从 PDF 提取所有表单字段
+
 ```bash
 python scripts/analyze_form.py input.pdf > fields.json
 ```
@@ -313,10 +316,9 @@ python scripts/analyze_form.py input.pdf > fields.json
 
 ```bash
 python scripts/validate.py fields.json
-# 返回："OK" 或列出冲突
-```
 
 ```
+````
 
 须写清 Agent 应**执行**脚本（最常见）还是仅**阅读**脚本作参考。
 
@@ -332,29 +334,35 @@ python scripts/validate.py fields.json
 ### 2. 选项过多
 
 ```markdown
+
 # 差 - 令人困惑
+
 「你可以用 pypdf、pdfplumber、PyMuPDF……」
 
 # 好 - 给默认方案与例外
+
 「文本提取默认用 pdfplumber。
 扫描版 PDF 需要 OCR 时，改用 pdf2image + pytesseract。」
+
 ```
 
 ### 3. 强时间敏感信息
 
 ```markdown
+
 # 差 - 容易过时
+
 「若在 2025 年 8 月前操作，请用旧版 API。」
 
 # 好 - 使用「旧模式」区块
+
 ## 当前做法
+
 使用 v2 API 端点。
 
 ## 旧模式（已废弃）
-<details>
-<summary>遗留 v1 API</summary>
-...
-</details>
+
+遗留 v1 API ...
 ```
 
 ### 4. 术语不一致
@@ -461,6 +469,7 @@ version: 1.0.0
 ## Providing Feedback
 
 反馈格式：
+
 - 🔴 **Critical**：合并前必须修复
 - 🟡 **Suggestion**：建议改进
 - 🟢 **Nice to have**：可选优化
